@@ -75,6 +75,18 @@ export default async function HalamanDetailProduk({ params }) {
     .neq("id", id)
     .limit(3);
 
+  // US-38: Ambil ulasan dari database
+  let ulasanToko = [];
+  try {
+    const { data: listUlasan } = await supabase
+      .from("ulasan")
+      .select("*")
+      .eq("produk_id", id)
+      .eq("disetujui", true)
+      .order("created_at", { ascending: false });
+    if (listUlasan) ulasanToko = listUlasan;
+  } catch {}
+
   // US-18: Galeri foto (foto utama + variasi sudut jika ada)
   const galeriTambahan = produk.galeri || [];
 
@@ -124,7 +136,7 @@ export default async function HalamanDetailProduk({ params }) {
       <AsistenAIProduk produk={produk} />
 
       {/* US-38: Ulasan & Rating Bintang */}
-      <UlasanProduk produkId={produk.id} />
+      <UlasanProduk produkId={produk.id} ulasanDatabase={ulasanToko || []} />
 
       {/* US-17: Produk Terkait di Bawah */}
       <ProdukTerkait produkTerkait={produkTerkait || []} />

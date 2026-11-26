@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { moderasiUlasan } from "@/app/admin/actions";
 
 export default function UlasanAdminList({ daftarUlasan: awal }) {
+  const router = useRouter();
   const [pesan, setPesan] = useState('');
   const [loading, setLoading] = useState(null);
 
@@ -13,7 +15,8 @@ export default function UlasanAdminList({ daftarUlasan: awal }) {
     if (hasil?.error) {
       setPesan(`Gagal: ${hasil.error}`);
     } else {
-      setPesan('Aksi berhasil. Muat ulang untuk melihat perubahan.');
+      setPesan(`Aksi ${aksi} berhasil diproses.`);
+      router.refresh();
     }
     setLoading(null);
   }

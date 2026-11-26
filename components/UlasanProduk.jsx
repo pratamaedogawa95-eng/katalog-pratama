@@ -20,8 +20,10 @@ const ulasanAwal = [
   },
 ];
 
-export default function UlasanProduk({ produkId }) {
-  const [daftarUlasan, setDaftarUlasan] = useState(ulasanAwal);
+export default function UlasanProduk({ produkId, ulasanDatabase = [] }) {
+  const [daftarUlasan, setDaftarUlasan] = useState(
+    ulasanDatabase.length > 0 ? ulasanDatabase : ulasanAwal
+  );
   const [nama, setNama] = useState("");
   const [rating, setRating] = useState(5);
   const [komentar, setKentar] = useState("");
@@ -161,8 +163,14 @@ export default function UlasanProduk({ produkId }) {
             {daftarUlasan.map((u) => (
               <div key={u.id} className="rounded-xl border border-garis bg-latar p-4 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-teks">{u.nama}</span>
-                  <span className="text-[11px] text-teks-lembut">{u.waktu}</span>
+                  <span className="text-sm font-bold text-teks">
+                    {u.nama_pengulas || u.nama}
+                  </span>
+                  <span className="text-[11px] text-teks-lembut">
+                    {u.created_at
+                      ? new Date(u.created_at).toLocaleDateString("id-ID")
+                      : u.waktu || "Baru saja"}
+                  </span>
                 </div>
                 <div className="mt-1 text-amber-500 text-xs">
                   {"★".repeat(u.rating)}{"☆".repeat(5 - u.rating)}

@@ -3,6 +3,8 @@ import AkunAdminList from "@/components/AkunAdminList";
 import { createSessionClient } from "@/lib/supabase/session";
 import { createServerClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 // US-44: Kelola akun admin
 export default async function HalamanAkun() {
   const supabaseSession = await createSessionClient();

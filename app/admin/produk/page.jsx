@@ -3,6 +3,8 @@ import Tombol from "@/components/Tombol";
 import TabelProdukAdmin from "@/components/TabelProdukAdmin";
 import { createSessionClient } from "@/lib/supabase/session";
 
+export const dynamic = "force-dynamic";
+
 const PER_HALAMAN = 20;
 
 // US-07, US-33: Daftar produk admin dengan pencarian dan paginasi

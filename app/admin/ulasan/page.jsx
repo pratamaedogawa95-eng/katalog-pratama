@@ -2,6 +2,8 @@ import NavAdmin from "@/components/NavAdmin";
 import UlasanAdminList from "@/components/UlasanAdminList";
 import { createSessionClient } from "@/lib/supabase/session";
 
+export const dynamic = "force-dynamic";
+
 // US-39: Moderasi ulasan
 export default async function HalamanUlasan() {
   const supabase = await createSessionClient();

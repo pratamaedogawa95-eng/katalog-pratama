@@ -3,6 +3,8 @@ import FormPengaturanToko from "@/components/FormPengaturanToko";
 import { createSessionClient } from "@/lib/supabase/session";
 import { toko } from "@/lib/toko";
 
+export const dynamic = "force-dynamic";
+
 // US-43: Pengaturan toko dari admin
 export default async function HalamanPengaturan() {
   const supabase = await createSessionClient();

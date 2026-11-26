@@ -17,6 +17,7 @@ export default function KatalogProdukInteraktif({
   pencarianAktif = "",
   urutanAktif = "terbaru",
   errorMessage = null,
+  bannerAktif = null,
 }) {
   useKatalogSync();
   const router = useRouter();
@@ -45,8 +46,8 @@ export default function KatalogProdukInteraktif({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* US-42: Banner Promo Dinamis */}
-      <BannerPromo />
+      {/* US-42: Banner Promo Dinamis dari Admin Supabase */}
+      <BannerPromo banner={bannerAktif} />
 
       {/* US-11 & 15 & 24: Filter Kategori, Pencarian, Urutkan, Favorit */}
       <FilterKatalog

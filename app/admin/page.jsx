@@ -1,6 +1,8 @@
 import NavAdmin from "@/components/NavAdmin";
 import { createSessionClient } from "@/lib/supabase/session";
 
+export const dynamic = "force-dynamic";
+
 // US-30, US-41, US-45: Dashboard admin
 export default async function HalamanDashboard() {
   const supabase = await createSessionClient();

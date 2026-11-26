@@ -2,6 +2,8 @@ import NavAdmin from "@/components/NavAdmin";
 import KelolakategoriAdmin from "@/components/KelolakategoriAdmin";
 import { createSessionClient } from "@/lib/supabase/session";
 
+export const dynamic = "force-dynamic";
+
 // US-31: Kelola kategori
 export default async function HalamanKategori() {
   const supabase = await createSessionClient();

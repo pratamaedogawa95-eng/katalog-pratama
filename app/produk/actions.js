@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { createServerClient } from "@/lib/supabase/server";
 
 // US-40: Catat klik pesan WhatsApp ke database
@@ -53,27 +54,34 @@ export async function kirimUlasanProduk(prevState, formData) {
     const supabase = createServerClient();
     const { error } = await supabase.from("ulasan").insert([
       {
-        produk_id: produkId,
-        nama,
+        produk_id: parseInt(produkId, 10),
+        nama_pengulas: nama,
         rating,
         komentar,
+        disetujui: true,
         created_at: new Date().toISOString(),
       },
     ]);
 
     if (error) {
-      console.warn("Tabel ulasan info:", error.message);
+      return { error: "Gagal menyimpan ulasan ke database: " + error.message };
     }
   } catch (err) {
-    console.warn("Simpan ulasan:", err?.message);
+    return { error: "Gagal memproses ulasan: " + err.message };
   }
+
+  // Revalidasi halaman admin ulasan, detail produk, dan halaman utama
+  revalidatePath("/admin/ulasan");
+  revalidatePath(`/produk/${produkId}`);
+  revalidatePath("/");
 
   return {
     success: true,
     message: "Terima kasih! Ulasanmu berhasil dikirimkan.",
     ulasanBaru: {
       id: Date.now(),
-      nama,
+      nama: nama,
+      nama_pengulas: nama,
       rating,
       komentar,
       waktu: "Baru saja",

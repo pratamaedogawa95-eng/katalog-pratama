@@ -2,6 +2,8 @@ import NavAdmin from "@/components/NavAdmin";
 import BannerAdminList from "@/components/BannerAdminList";
 import { createSessionClient } from "@/lib/supabase/session";
 
+export const dynamic = "force-dynamic";
+
 // US-42: Kelola banner promo
 export default async function HalamanBanner() {
   const supabase = await createSessionClient();

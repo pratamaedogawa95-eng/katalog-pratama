@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useFormState } from "react-dom";
 import Input from "@/components/Input";
 import Tombol from "@/components/Tombol";
@@ -9,6 +10,7 @@ import { simpanBanner, hapusBanner, toggleAktifBanner } from "@/app/admin/action
 const initialState = {};
 
 export default function BannerAdminList({ daftarBanner: awal }) {
+  const router = useRouter();
   const [state, formAction] = useFormState(simpanBanner, initialState);
   const [pesan, setPesan] = useState('');
 
@@ -16,12 +18,18 @@ export default function BannerAdminList({ daftarBanner: awal }) {
     if (!confirm('Hapus banner ini?')) return;
     const hasil = await hapusBanner(id);
     if (hasil?.error) setPesan(`Gagal: ${hasil.error}`);
-    else setPesan('Banner dihapus.');
+    else {
+      setPesan('Banner dihapus.');
+      router.refresh();
+    }
   }
 
   async function handleToggle(id, aktif) {
     const hasil = await toggleAktifBanner(id, aktif);
     if (hasil?.error) setPesan(`Gagal: ${hasil.error}`);
+    else {
+      router.refresh();
+    }
   }
 
   return (

@@ -15,11 +15,26 @@ export default async function HalamanKatalog({ searchParams }) {
 
   let daftarProduk = [];
   let daftarKategori = [];
+  let bannerAktif = null;
   let totalCount = 0;
   let errorMessage = null;
 
   try {
     const supabase = createServerClient();
+
+    // Ambil banner promo aktif terbaru (US-42)
+    try {
+      const { data: bData } = await supabase
+        .from("banner")
+        .select("*")
+        .eq("aktif", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (bData) bannerAktif = bData;
+    } catch {
+      // Banner opsional jika tabel belum dibuat atau kosong
+    }
 
     // Ambil daftar kategori unik untuk filter
     const { data: katData } = await supabase.from("produk").select("kategori");
@@ -97,6 +112,7 @@ export default async function HalamanKatalog({ searchParams }) {
           pencarianAktif={pencarianAktif}
           urutanAktif={urutanAktif}
           errorMessage={errorMessage}
+          bannerAktif={bannerAktif}
         />
       </section>
     </>

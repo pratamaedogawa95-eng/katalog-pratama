@@ -82,8 +82,10 @@ export default function AksiDetailProduk({ produk }) {
   };
 
   // US-40: Catat Klik WhatsApp di latar belakang
-  const handleKlikWhatsApp = () => {
-    catatKlikWhatsApp(produk.id);
+  const handleKlikWhatsApp = async () => {
+    try {
+      await catatKlikWhatsApp(produk.id);
+    } catch {}
   };
 
   // US-12 & US-48: Format Pesan WhatsApp
